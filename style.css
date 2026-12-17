@@ -1,0 +1,65 @@
+:root{color-scheme:dark;--cream:#fff2ce;--ink:#121433;--gold:#ffcf63;--sky:#262651}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#11112a;color:var(--cream);font:600 16px/1.25 system-ui,sans-serif}
+main{width:min(1160px,96vw,calc((100dvh - 193px)*1.7778));min-width:min(96vw,540px);margin:auto}
+header,.seal,.glass,.actions,#launch,#drive,footer{display:flex;align-items:center;gap:10px}
+header{height:62px}
+h1,h2,p{margin:0}
+h1{font:italic 900 clamp(19px,2.3vw,32px)/1.2 Georgia,serif;letter-spacing:-1.5px}
+#route,small,.kicker{font:bold 13px/1.3 'Courier New',monospace;letter-spacing:2px;color:var(--gold)}
+#route{margin-right:auto;padding-left:15px}
+button{cursor:pointer;font:inherit;border:1px solid #545377;border-radius:10px;background:#232344;color:var(--cream);padding:10px 17px;touch-action:manipulation;user-select:none}
+button:hover{border-color:var(--cream);background:#353362}
+button:focus-visible{outline:3px solid #fdfaf1;outline-offset:2px}
+button:active{transform:translateY(2px)}
+header button,footer button{font-size:13px}
+.scene{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/9;border-radius:14px 14px 0 0}
+canvas{width:100%;height:100%;display:block}
+.glass{position:absolute;inset:12px 12px auto;font-size:clamp(13px,1.6vw,22px);font-variant-numeric:tabular-nums}
+.glass span{border-radius:9px;padding:8px 13px;background:#161338e8;border:1px solid #ffffff32}
+#red{color:#ff9b8f}#green{color:#64efda}
+#district{margin-left:auto;font-size:.8em}
+#life{color:var(--gold);letter-spacing:3px}
+.intro{position:absolute;left:4%;top:6%;color:#fff3d9;filter:drop-shadow(2px 4px 0 #3a1b54)}
+.intro strong{font:italic 900 clamp(30px,4.8vw,72px)/.96 Georgia,serif;letter-spacing:-.055em;-webkit-text-stroke:1.2px}
+.kicker{color:#ffdd77;margin-bottom:6px}
+#dock{background:var(--sky);padding:14px 20px;border-radius:0 0 14px 14px}
+#launch,footer{justify-content:space-between}
+#launch strong{font-size:clamp(16px,1.6vw,22px)}
+#launch p,footer{font-size:14px;color:#cac9e2;margin-top:4px}
+#start,#again,#got{background:var(--gold);border-color:var(--gold);color:#211c3f;font-weight:850;padding:14px 26px;white-space:nowrap}
+#start:hover,#again:hover,#got:hover{background:#ffea93}
+#drive button{flex:1;font-weight:750;padding:12px;background:#191934;white-space:nowrap}
+#drive button.active{color:#221d3d;background:var(--gold);border-color:var(--gold)}
+#drive b{padding-right:12px;letter-spacing:-1px}
+kbd{font:inherit;font-size:12px;border:1px solid;border-radius:4px;padding:1px 5px;margin-left:6px;opacity:.8}
+footer{height:45px;padding:0 3px}
+footer button{padding:5px 10px}
+.modal{position:absolute;inset:0;display:grid;place-items:center;background:#16112a80}
+.paper,dialog{color:var(--cream);background:#191837;border:1px solid #b8aed0;border-radius:18px;padding:clamp(18px,3vw,34px);width:min(92%,510px);box-shadow:0 16px 32px #16093566}
+dialog::backdrop{background:#110c26bb}
+h2{font:900 italic clamp(28px,3.5vw,45px)/1.05 Georgia,serif;letter-spacing:-.035em;margin-top:10px}
+.paper p,dialog p{font-size:15px;font-weight:500;line-height:1.45;margin:14px 0;color:#dbdaec}
+.actions button{font-size:15px;font-weight:750}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ main{width:min(100vw,740px);min-width:0;padding:0 8px}
+ .scene{aspect-ratio:auto;height:clamp(290px,calc(100dvh - 207px),min(126vw,640px))}
+ header{height:54px;gap:5px}.seal{margin-right:auto;gap:4px}.seal svg{width:29px}
+ header button{padding:9px 7px;font-size:12px}#route{display:none}
+ .intro{top:4%}.intro strong{font-size:clamp(27px,8vw,46px)}.kicker{font-size:10px;letter-spacing:1px}
+ .glass{inset:7px 5px auto;gap:4px}.glass span{padding:6px 5px}#life{letter-spacing:0}
+ #dock{padding:10px}#launch{gap:8px}#launch strong{font-size:14px}#launch p,footer{font-size:12px}
+ #start,#again{padding:12px 11px;font-size:14px}#drive{gap:6px}
+ #drive button{padding:9px 3px;font-size:14px}#drive b{display:block;padding:0}
+ kbd{display:none}.actions{flex-wrap:wrap}.actions button{font-size:14px}
+}
+@media(max-width:400px){header .seal svg{display:none}header button{padding:8px 5px;font-size:11px}#district{font-size:10px}.glass{font-size:12px}h1{font-size:17px}}
+@media(max-height:490px) and (orientation:landscape){
+ body{display:block}main{margin:auto;width:min(100vw,720px);padding:0;min-width:0}header{height:40px;padding-inline:10px}header button{padding:5px 8px}
+ .scene{height:calc(100dvh - 105px);aspect-ratio:auto}#dock{padding:5px 12px}#drive b{display:inline}footer{display:none}
+ .paper{padding:12px}.paper p{margin:8px 0}.paper h2{font-size:25px}.intro strong{font-size:31px}
+}
+
+@media(max-height:490px) and (orientation:landscape){.paper p{font-size:13px;margin-block:6px}.paper{padding:9px}#again{padding:7px 11px}}

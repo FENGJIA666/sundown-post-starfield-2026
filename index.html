@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sundown Post • Two vans, one wheel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><div class="seal"><svg viewBox="0 0 64 48" width="46" aria-hidden="true"><circle cx="32" cy="24" r="22" fill="#ffcb61"/><path fill="#ea5b42" d="M11 19h44l-5 20H6z"/><path stroke="#fff4cd" fill="none" stroke-width="3" d="M11 19l19 12 24-12M22 15H4M17 11H8M16 23H1"/></svg><h1>Sundown Post</h1></div><span id="route"></span><button id="sound">Sound off</button><button id="help">How to drive</button><button id="pause" hidden>Pause</button></header>
+<div class="scene">
+ <canvas width="1280" height="720" aria-label="Coral and mint vans drive side by side on a six-lane coastal bridge."></canvas>
+ <div class="glass" id="hud" hidden>
+  <span id="red"></span><span id="green"></span>
+  <span id="district"></span><span id="life"></span>
+ </div>
+ <div id="top" class="intro"><div class="kicker">THE LAST FERRY</div><strong>Two vans.<br>One wheel.</strong></div>
+ <div class="modal" id="modal" hidden><div class="paper"><small id="mode"></small><h2 id="headline"></h2><p id="summary"></p><div class="actions"><button id="again"></button><button id="next">New route</button></div></div></div>
+</div>
+<section id="dock">
+ <div id="launch"><div><strong>Collect 14 letters per van.</strong><p>Steer both vans together. Miss the cars.</p></div><button id="start">Start drive &nbsp;▶</button></div>
+ <div id="drive" hidden><button class="lane" data-i="0"><b>←&nbsp; →</b> Wide <kbd>1</kbd></button><button class="lane" data-i="1"><b>Ⅱ</b> Middle <kbd>2</kbd></button><button class="lane" data-i="2"><b>→&nbsp; ←</b> Close <kbd>3</kbd></button></div>
+</section>
+<footer><span id="hint">Choose a gap between the vans with 1, 2 or 3.</span><button id="restart">Restart</button></footer>
+</main>
+<dialog id="guide">
+<small>DRIVER’S HANDBOOK</small><h2>The vans mirror each other.</h2>
+<p><b>Wide</b> puts both vans on the outer lanes. <b>Close</b> puts them beside the divider. Tap the buttons or use 1, 2 and 3. Left or A spreads the vans. Right or D brings them closer.</p>
+<p>Pick up coral letters on the left and mint on the right. A double envelope counts for two. Your lane at the instant you cross a gate decides what you collect. A full move takes a quarter of a second.</p>
+<p>Get 14 of each in 18 gates. Three hits end the run. Follow the doubles, then favor the van that is behind when both choices offer one.</p>
+<p>Space or P pauses. R retries the same road. A new route is available at the end of each shift.</p>
+<button id="got">Got it</button></dialog>
+<div id="live" role="status" class="sr"></div>
+<script src="route.js"></script><script src="art.js"></script><script src="play.js"></script>
+</body></html>
